@@ -211,7 +211,6 @@ def run_sam(input_image, sam_model_id, sam_image, anime_style_chk=False):
             return gr.update(value=seg_image), "Segment Anything complete"
 
 
-@clear_cache_decorator
 def select_mask(input_image, sam_image, invert_chk, ignore_black_chk, sel_mask):
     global sam_dict
     if sam_dict["sam_masks"] is None or sam_image is None:
@@ -249,7 +248,6 @@ def select_mask(input_image, sam_image, invert_chk, ignore_black_chk, sel_mask):
             return gr.update(value=ret_image)
 
 
-@clear_cache_decorator
 def expand_mask(input_image, sel_mask, expand_iteration=1):
     global sam_dict
     if sam_dict["mask_image"] is None or sel_mask is None:
@@ -274,7 +272,6 @@ def expand_mask(input_image, sel_mask, expand_iteration=1):
         return gr.update(value=ret_image)
 
 
-@clear_cache_decorator
 def apply_mask(input_image, sel_mask):
     global sam_dict
     if sam_dict["mask_image"] is None or sel_mask is None:
@@ -297,7 +294,6 @@ def apply_mask(input_image, sel_mask):
         return gr.update(value=ret_image)
 
 
-@clear_cache_decorator
 def add_mask(input_image, sel_mask):
     global sam_dict
     if sam_dict["mask_image"] is None or sel_mask is None:
@@ -548,7 +544,6 @@ def run_cleaner(input_image, sel_mask, cleaner_model_id, cleaner_save_mask_chk):
     return [output_image]
 
 
-@clear_cache_decorator
 def run_get_alpha_image(input_image, sel_mask):
     global sam_dict
     if input_image is None or sam_dict["mask_image"] is None or sel_mask is None:
@@ -572,7 +567,6 @@ def run_get_alpha_image(input_image, sel_mask):
     return alpha_image, f"saved: {save_name}"
 
 
-@clear_cache_decorator
 def run_get_mask(sel_mask):
     global sam_dict
     if sam_dict["mask_image"] is None or sel_mask is None:
